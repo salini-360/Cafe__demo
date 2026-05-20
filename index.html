@@ -1722,90 +1722,85 @@ placeOrderFinalBtn.addEventListener('click', () => {
 });
 
 // CONFIRM ORDER
-confirmOrderBtn.addEventListener('click', () => {
+confirmOrderBtn.addEventListener('click', async () => {
 
     const customerName = document.getElementById('customer-name').value;
+
     const customerPhone = document.getElementById('customer-phone').value;
+
     const customerAddress = document.getElementById('customer-address').value;
 
     if (!customerName || !customerPhone || !customerAddress) {
+
         alert("Please fill all details");
+
         return;
     }
 
-    let total = checkoutDataMatrix.reduce((sum, item) =>
-        sum + item.price * item.qty, 0
-    );
+    const orderData = {
 
-    fetch("https://cafe-backend-heaj.onrender.com/place-order", {
+        customerName: customerName,
 
-    method: "POST",
+        customerPhone: customerPhone,
 
-    headers: {
-        "Content-Type": "application/json"
-    },
+        customerAddress: customerAddress,
 
-    body: JSON.stringify({
-
-        customerName,
-        customerPhone,
-        customerAddress,
         cart: checkoutDataMatrix
 
-    })
+    };
 
-})
+    try {
 
-.then(res => res.json())
+        const response = await fetch(
+            "https://cafe-backend-heaj.onrender.com/place-order",
+            {
 
-.then(data => {
+                method: "POST",
 
-    if(data.success){
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-        // SHOW SUCCESS POPUP
-        orderSuccessPopupLayer.classList.add('active-popup');
+                body: JSON.stringify(orderData)
 
-        setTimeout(() => {
-            orderSuccessPopupLayer.classList.remove('active-popup');
-        }, 3000);
+            }
+        );
 
-        // CLEAR CART
-        checkoutDataMatrix = [];
+        const data = await response.json();
 
-        saveAndSyncCartStorage();
+        if(data.success){
 
-        toggleCartSidebarView(true);
+            orderSuccessPopupLayer.classList.add('active-popup');
 
-        customerPopup.classList.remove('active-popup');
+            setTimeout(() => {
+
+                orderSuccessPopupLayer.classList.remove('active-popup');
+
+            }, 3000);
+
+            checkoutDataMatrix = [];
+
+            saveAndSyncCartStorage();
+
+            toggleCartSidebarView(true);
+
+            customerPopup.classList.remove('active-popup');
+
+        } else {
+
+            alert("Order Failed");
+
+        }
+
+    } catch(error) {
+
+        console.log(error);
+
+        alert("Server Error");
 
     }
 
-})
-
-.catch(err => {
-
-    console.log(err);
-
-    alert("Order Failed");
-
-});
-    // ✅ SHOW POPUP
-    orderSuccessPopupLayer.classList.add('active-popup');
-
-    // auto close
-    setTimeout(() => {
-        orderSuccessPopupLayer.classList.remove('active-popup');
-    }, 3000);
-
-    // clear cart
-    checkoutDataMatrix = [];
-    saveAndSyncCartStorage();
-
-    toggleCartSidebarView(true);
-
-    customerPopup.classList.remove('active-popup');
-});
-            // Initialize UI from localstorage state
+});            // Initialize UI from localstorage state
             renderCartDOMStructure();
 
             // --- 4. CYCLIC AUTO SLIDING TESTIMONIAL ENGINE ---
