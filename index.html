@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven Cafe | Fresh Coffee, Cozy Moments</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE STYLES & CONFIGURATION
+           ========================================================================== */
+        :root {
+            --primary-color: #4a3321;     /* Warm Coffee Dark Brown */
+            --accent-color: #c5a880;      /* Creamy Soft Gold Accent */
+            --bg-light: #fdfbf7;          /* Warm Milk/Cream Canvas Background */
+            --text-dark: #2b1f1d;         /* Charcoal Deep Brown Body Text */
+            --text-muted: #6b5a55;        /* Subdued Brown Text */
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px rgba(43, 31, 29, 0.05);
+            --shadow-md: 0 10px 20px rgba(43, 31, 29, 0.08);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        /* Reusable UI Components */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(74, 51, 33, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Scroll Reveal Effect Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           2. STICKY NAVBAR & NAVIGATION
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(253, 251, 247, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 10px 18px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover, .nav-links a.active-link {
+            color: var(--primary-color);
+            background-color: rgba(197, 168, 128, 0.15);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icon-btn {
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--primary-color);
+            position: relative;
+            background: none;
+            border: none;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-icon-btn:hover {
+            color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        #cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 50%;
+            box-shadow: var(--shadow-sm);
+        }
+
+        #hamburger {
+            display: none;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION
+           ========================================================================== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(43, 31, 29, 0.55), rgba(43, 31, 29, 0.55)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 35px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Hero Loading Entry Animations */
+        .fade-up-entry {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: EntryFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-content h1.fade-up-entry { animation-delay: 0.2s; }
+        .hero-content p.fade-up-entry { animation-delay: 0.4s; }
+        .hero-content .btn.fade-up-entry { animation-delay: 0.6s; }
+
+        @keyframes EntryFadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Coffee Cup Floating Icon */
+        .floating-cup {
+            position: absolute;
+            bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            animation: cyclicFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes cyclicFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* ==========================================================================
+           4. ABOUT SECTION
+           ========================================================================== */
+        .about-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-img-frame {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-img-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+        }
+
+        .about-img-frame img:hover {
+            transform: scale(1.02) translateY(-4px);
+        }
+
+        .about-text-content {
+            flex: 1;
+        }
+
+        .about-text-content h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .about-text-content p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           5. MENU SECTION (CARDS RIGID MATRIX)
+           ========================================================================== */
+        .menu-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(74, 51, 33, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-card-image-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-item-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .menu-item-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .menu-item-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        .menu-card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid rgba(74, 51, 33, 0.06);
+        }
+
+        .menu-item-card .card-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* ==========================================================================
+           6. ADVANCED SYSTEMATIC CART SIDEBAR
+           ========================================================================== */
+        .cart-sidebar-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(43, 31, 29, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .cart-sidebar-mask.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cart-sidebar.opened {
+            right: 0;
+        }
+
+        .cart-view-header {
+            padding: 24px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-view-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        #dismiss-cart-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        #dismiss-cart-btn:hover {
+            color: var(--accent-color);
+            transform: rotate(90deg);
+        }
+
+        .cart-rows-container {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .cart-node-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(74, 51, 33, 0.08);
+        }
+
+        .cart-node-details {
+            flex: 1;
+        }
+
+        .cart-node-details h4 {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .cart-node-details p {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .cart-node-qty-controls {
+            display: flex;
+            align-items: center;
+            background-color: rgba(197, 168, 128, 0.12);
+            border-radius: 20px;
+            padding: 4px 10px;
+            gap: 12px;
+        }
+
+        .cart-node-qty-controls button {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            width: 20px;
+            height: 20px;
+        }
+
+        .cart-node-qty-controls span {
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-width: 15px;
+            text-align: center;
+        }
+
+        .cart-node-kill-btn {
+            background: none;
+            border: none;
+            color: #d9534f;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            padding: 5px;
+        }
+
+        .cart-node-kill-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-view-footer {
+            padding: 24px;
+            border-top: 1px solid rgba(74, 51, 33, 0.08);
+            background-color: #faf8f5;
+        }
+
+        .cart-summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .cart-view-footer .btn {
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+        }
+
+        .empty-cart-notice {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 60px;
+        }
+
+        .empty-cart-notice i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Floating Fixed Order Access Anchor */
+        .floating-cart-trigger {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            z-index: 998;
+            transition: var(--transition-smooth);
+            border: none;
+        }
+
+        .floating-cart-trigger:hover {
+            transform: scale(1.1) translateY(-3px);
+            background-color: var(--accent-color);
+        }
+
+        .floating-cart-trigger i {
+            font-size: 1.4rem;
+        }
+
+        #floating-cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--primary-color);
+        }
+
+        /* ==========================================================================
+           7. GALLERY SECTION
+           ========================================================================== */
+        .gallery-layout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-box-frame {
+            overflow: hidden;
+            border-radius: 15px;
+            height: 280px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-box-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-box-frame:hover img {
+            transform: scale(1.08);
+        }
+		
+		.customer-form-box{
+    margin-bottom:20px;
+}
+
+.input-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#fff;
+    border:1px solid rgba(74, 51, 33, 0.12);
+    border-radius:14px;
+    padding:12px 15px;
+    margin-bottom:15px;
+    transition:0.3s ease;
+}
+
+.input-box:hover{
+    border-color: var(--accent-color);
+}
+
+.input-box:focus-within{
+    border-color: var(--primary-color);
+    box-shadow:0 0 0 4px rgba(74,51,33,0.06);
+}
+
+.input-box i{
+    color: var(--primary-color);
+    font-size:16px;
+}
+
+.customer-input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:15px;
+    color: var(--text-dark);
+    resize:none;
+}
+
+.textarea-box{
+    align-items:flex-start;
+}
+
+.textarea-box textarea{
+    min-height:80px;
+
+}
+
+
+.customer-popup-box{
+    text-align:left;
+}
+
+.customer-popup-box h3{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.customer-popup-box .btn{
+    width:100%;
+    margin-top:10px;
+}
+
+/* ===== MODERN CUSTOMER POPUP ===== */
+
+.customer-modal{
+    width:90%;
+    max-width:420px;
+    background:#fff;
+    border-radius:28px;
+    padding:35px 28px;
+    position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,0.15);
+    animation:popupShow 0.4s ease;
+}
+
+@keyframes popupShow{
+    from{
+        transform:translateY(30px) scale(0.95);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+}
+
+/* CLOSE BUTTON */
+
+.close-popup-btn{
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:50%;
+    background:#f4f1ed;
+    color:var(--primary-color);
+    cursor:pointer;
+    transition:0.3s ease;
+    font-size:15px;
+}
+
+.close-popup-btn:hover{
+    background:var(--primary-color);
+    color:#fff;
+    transform:rotate(90deg);
+}
+
+/* HEADER */
+
+.customer-modal-header{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.customer-modal-header h2{
+    color:var(--primary-color);
+    font-size:28px;
+    margin-bottom:6px;
+}
+
+.customer-modal-header p{
+    color:var(--text-muted);
+    font-size:14px;
+}
+
+/* INPUTS */
+
+.modern-input-group{
+    margin-bottom:18px;
+}
+
+.modern-input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--primary-color);
+}
+
+.input-with-icon{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#f6f3ef;
+    padding:0 16px;
+    border-radius:18px;
+    transition:0.3s ease;
+}
+
+.input-with-icon i{
+    color:var(--accent-color);
+    font-size:16px;
+}
+
+.input-with-icon input,
+.input-with-icon textarea{
+    width:100%;
+    border:none;
+    background:transparent;
+    padding:16px 0;
+    outline:none;
+    font-size:15px;
+    color:var(--text-dark);
+    resize:none;
+}
+
+.textarea-style{
+    align-items:flex-start;
+    padding-top:14px;
+}
+
+.textarea-style textarea{
+    min-height:90px;
+}
+
+.input-with-icon:focus-within{
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(197,168,128,0.25);
+}
+
+/* BUTTON */
+
+.modern-order-btn{
+    width:100%;
+    border:none;
+    background:var(--primary-color);
+    color:#fff;
+    padding:16px;
+    border-radius:18px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.modern-order-btn:hover{
+    background:var(--accent-color);
+    transform:translateY(-2px);
+}
+        /* ==========================================================================
+           8. CUSTOMER REVIEWS SECTION
+           ========================================================================== */
+        .reviews-carousel-stage {
+            background-color: #f5f0e6;
+            overflow: hidden;
+            border-radius: 30px;
+            padding: 60px 20px;
+        }
+
+        .testimonial-slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 200px;
+        }
+
+        .testimonial-slide-node {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .testimonial-slide-node.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .rating-stars-row {
+            color: #ffc107;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-slide-node .review-quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .testimonial-slide-node .author-signature {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           9. CONTACT SECTION & INTERACTIVE MAP
+           ========================================================================== */
+        .contact-layout-split {
+            display: flex;
+            gap: 50px;
+            align-items: stretch;
+        }
+
+        .contact-form-block {
+            flex: 1.2;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-form-block h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .input-group-field {
+            margin-bottom: 20px;
+        }
+
+        .input-group-field input, .input-group-field textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(74, 51, 33, 0.15);
+            border-radius: 10px;
+            background-color: var(--bg-light);
+            outline: none;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition-smooth);
+        }
+
+        .input-group-field input:focus, .input-group-field textarea:focus {
+            border-color: var(--primary-color);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(74, 51, 33, 0.05);
+        }
+
+        .contact-info-map-block {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .quick-contact-details-card {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quick-contact-details-card div {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .quick-contact-details-card div:last-child {
+            margin-bottom: 0;
+        }
+
+        .quick-contact-details-card i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .iframe-map-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            flex-grow: 1;
+            min-height: 250px;
+        }
+
+        /* ==========================================================================
+           10. FOOTER COMPONENT
+           ========================================================================== */
+        footer {
+            background-color: #231917;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid-structure {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-column p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .footer-social-medias {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social-medias a {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.05);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+            font-size: 1.1rem;
+        }
+
+        .footer-social-medias a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom-copyright-bar {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ==========================================================================
+           11. TRANSACTION MODALS & GLOBAL MISC CONTROLS
+           ========================================================================== */
+        .system-modal-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(43, 31, 29, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .system-modal-layer.active-popup {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-body-container {
+            background-color: var(--white);
+            padding: 45px 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            max-width: 420px;
+            width: 90%;
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .system-modal-layer.active-popup .modal-body-container {
+            transform: scale(1);
+        }
+
+        .modal-body-container i {
+            font-size: 4rem;
+            color: #2ec4b6;
+            margin-bottom: 20px;
+            animation: rhythmicPulse 2s infinite;
+        }
+
+        @keyframes rhythmicPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .modal-body-container h3 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .modal-body-container p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Back-to-Top Core Layout */
+        #scroll-to-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            z-index: 999;
+            border: none;
+        }
+
+        #scroll-to-top-btn.visible-trigger {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #scroll-to-top-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-4px);
+        }
+		
+		
+        /* ==========================================================================
+           12. RESPONSIVE BREAKPOINTS ENGINE
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3.2rem; }
+            .about-wrapper { flex-direction: column; gap: 40px; }
+            .contact-layout-split { flex-direction: column; }
+        }
+
+        @media (max-width: 768px) {
+            #hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 75px);
+                background-color: var(--bg-light);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 15px;
+                transition: left 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+
+            .nav-links.active-menu {
+                left: 0;
+            }
+
+            .nav-links a {
+                width: 80%;
+                text-align: center;
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-header h2 { font-size: 2rem; }
+            .contact-form-block { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo"><i class="fas fa-coffee"></i> Brew Haven</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-anchor active-link">Home</a></li>
+                <li><a href="#about" class="nav-anchor">About</a></li>
+                <li><a href="#menu" class="nav-anchor">Menu</a></li>
+                <li><a href="#gallery" class="nav-anchor">Gallery</a></li>
+                <li><a href="#testimonials" class="nav-anchor">Reviews</a></li>
+                <li><a href="#contact" class="nav-anchor">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="cart-header-icon" class="nav-icon-btn" aria-label="Open Cart View">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-badge">0</span>
+                </button>
+                <button id="hamburger" class="nav-icon-btn" aria-label="Toggle Mobile Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-up-entry">Fresh Coffee, Cozy Moments</h1>
+            <p class="fade-up-entry">Step inside Brew Haven and experience artisanal coffee crafted meticulously by passionate baristas in your premium comfort escape.</p>
+            <a href="#menu" class="btn fade-up-entry">Order Now</a>
+        </div>
+        <div class="floating-cup"><i class="fas fa-mug-hot"></i></div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="container reveal">
+        <div class="about-wrapper">
+            <div class="about-img-frame">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Cozy Cafe Scene">
+            </div>
+            <div class="about-text-content">
+                <h3>Our Story</h3>
+                <p>Brew Haven Cafe was founded on a simple mission: to build a serene sanctuary where premium quality coffee leaves lasting memories. Every bean we roast is ethically sourced from sustainable farms worldwide.</p>
+                <p>From roasting the initial bean batch to baking warm golden pastries every single morning, we pour care, commitment, and artistry into every detail of your visit.</p>
+                <a href="#contact" class="btn">Find Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="container reveal">
+        <div class="section-header">
+            <h2>Our Menu</h2>
+            <p>Explore our house favorites, from robust espressos to freshly baked desserts.</p>
+        </div>
+        <div class="menu-matrix">
+            <!-- Item 1 -->
+            <div class="menu-item-card" data-id="p1" data-name="Cappuccino" data-price="4.50">
+                <div class="menu-card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=500&q=80" alt="Cappuccino">
+                </div>
+                <h3>Cappuccino</h3>
+                <p>Classic espresso shot topped with equal parts steamed milk and creamy foam layer.</p>
+                <div class="menu-card-footer">
+                    <span class="card-price">$4.50</span>
+                    <button class="add-to-cart-action-btn btn">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="menu-item-card" data-id="p2" data-name="Latte" data-price="4.75">
+                <div class="menu-card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=500&q=80" alt="Latte">
+                </div>
+                <h3>Latte</h3>
+                <p>Rich espresso blended with microfoam silky-smooth steamed velvet milk texturing.</p>
+                <div class="menu-card-footer">
+                    <span class="card-price">$4.75</span>
+                    <button class="add-to-cart-action-btn btn">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="menu-item-card" data-id="p3" data-name="Espresso" data-price="3.25">
+                <div class="menu-card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" alt="Espresso">
+                </div>
+                <h3>Espresso</h3>
+                <p>A full-bodied, concentrated dark shot pulled directly under optimal high extraction pressure.</p>
+                <div class="menu-card-footer">
+                    <span class="card-price">$3.25</span>
+                    <button class="add-to-cart-action-btn btn">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="menu-item-card" data-id="p4" data-name="Cold Coffee" data-price="5.20">
+                <div class="menu-card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=500&q=80" alt="Cold Coffee">
+                </div>
+                <h3>Cold Coffee</h3>
+                <p>Chilled extracted blend whipped over sweet vanilla ice cream cubes.</p>
+                <div class="menu-card-footer">
+                    <span class="card-price">$5.20</span>
+                    <button class="add-to-cart-action-btn btn">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Item 5 -->
+            <div class="menu-item-card" data-id="p5" data-name="Fudge Brownie" data-price="3.95">
+                <div class="menu-card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=500&q=80" alt="Brownie">
+                </div>
+                <h3>Fudge Brownie</h3>
+                <p>Decadent, dense dark chocolate fudge block layered with premium walnut crunch flakes.</p>
+                <div class="menu-card-footer">
+                    <span class="card-price">$3.95</span>
+                    <button class="add-to-cart-action-btn btn">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Item 6 -->
+            <div class="menu-item-card" data-id="p6" data-name="Club Sandwich" data-price="6.50">
+                <div class="menu-card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=80" alt="Sandwich">
+                </div>
+                <h3>Club Sandwich</h3>
+                <p>Freshly toasted sourdough sheets packed with greens, crisp vegetables, and home sauce dressings.</p>
+                <div class="menu-card-footer">
+                    <span class="card-price">$6.50</span>
+                    <button class="add-to-cart-action-btn btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL ORDER SYSTEM (CART SIDEBAR) -->
+    <div id="cart-mask" class="cart-sidebar-mask"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-view-header">
+            <h3>Your Selected Order</h3>
+            <button id="dismiss-cart-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cart-items-wrapper" class="cart-rows-container">
+            <!-- Dynamic checkout nodes injected here -->
+        </div>
+        <div class="cart-view-footer">
+            <div class="cart-summary-total">
+                <span>Grand Total:</span>
+                <span>$<span id="cart-total-amount">0.00</span></span>
+            </div>
+			
+			<button id="place-order-final-btn" class="btn">Place Order</button>
+        </div>
+    </div>
+
+    <!-- FLOATING FIXED CART TOGGLE BUTTON -->
+    <button id="floating-cart-trigger" class="floating-cart-trigger" aria-label="View Cart status">
+        <i class="fas fa-shopping-basket"></i>
+        <span id="floating-cart-badge">0</span>
+    </button>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="container reveal">
+        <div class="section-header">
+            <h2>Our Gallery</h2>
+            <p>A small glimpse into our visual aesthetic environment and creations.</p>
+        </div>
+        <div class="gallery-layout-grid">
+            <div class="gallery-box-frame"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=500&q=80" alt="Espresso Barista"></div>
+            <div class="gallery-box-frame"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=500&q=80" alt="Cafe Reading Spot"></div>
+            <div class="gallery-box-frame"><img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=500&q=80" alt="Latte Art Pour"></div>
+            <div class="gallery-box-frame"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" alt="Warm Brew Table"></div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section id="testimonials" class="container reveal">
+        <div class="section-header">
+            <h2>Reviews</h2>
+            <p>What our regular patrons say about our space and craft.</p>
+        </div>
+        <div class="reviews-carousel-stage">
+            <div class="testimonial-slider-container">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide-node active">
+                    <div class="rating-stars-row">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-quote-text">"Brew Haven is hands-down the finest coffee hideout in the city. The vanilla lattes are consistently exceptional, and the atmosphere lets me stay focused on remote work for hours."</p>
+                    <p class="author-signature">- Elena Rostova</p>
+                </div>
+                <!-- Slide 2 -->
+                <div class="testimonial-slide-node">
+                    <div class="rating-stars-row">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star text-muted"></i>
+                    </div>
+                    <p class="review-quote-text">"The club sandwiches paired with their signature cold brew is my absolute daily comfort routine. Their baristas display real artistry and make you feel truly welcome."</p>
+                    <p class="author-signature">- Marcus Vance</p>
+                </div>
+                <!-- Slide 3 -->
+                <div class="testimonial-slide-node">
+                    <div class="rating-stars-row">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-quote-text">"A beautifully curated space with pristine aesthetic presentation. The fudge brownies are incredibly rich, and the service is always efficient and friendly."</p>
+                    <p class="author-signature">- Clara Sterling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION & MAP INTERACTIVE ELEMENT -->
+    <section id="contact" class="container reveal">
+        <div class="section-header">
+            <h2>Contact Us</h2>
+            <p>Have questions, special event requests, or feedback? Get in touch with us anytime.</p>
+        </div>
+        <div class="contact-layout-split">
+            <form id="cafe-communication-form" class="contact-form-block">
+                <h3>Drop a Message</h3>
+                <div class="input-group-field">
+                    <input type="text" id="sender-name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group-field">
+                    <input type="tel" id="sender-phone" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group-field">
+                    <textarea id="sender-msg" rows="5" placeholder="Your Message..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+            <div class="contact-info-map-block">
+                <div class="quick-contact-details-card">
+                    <div><i class="fas fa-map-marker-alt"></i> <p>742 Espresso Boulevard, Coffee District</p></div>
+                    <div><i class="fas fa-phone-alt"></i> <p>+1 (555) 234-5678</p></div>
+                    <div><i class="fas fa-envelope"></i> <p>hello@brewhavencafe.com</p></div>
+                </div>
+                <div class="iframe-map-frame">
+                    <!-- Standard Embedded Map Iframe -->
+                    <iframe src="https://maps.google.com/maps?q=manhattan&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER COMPONENT -->
+    <footer>
+        <div class="container footer-grid-structure">
+            <div class="footer-column">
+                <h3>Brew Haven</h3>
+                <p>Bringing you the finest artisanal coffee blends and handcrafted pastries in a cozy atmosphere designed to feel like home.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Opening Hours</h3>
+                <p>Monday - Friday: 7:00 AM - 9:00 PM</p>
+                <p>Saturday - Sunday: 8:00 AM - 10:00 PM</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#contact">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Follow Our Journey</h3>
+                <div class="footer-social-medias">
+                    <a href="#" aria-label="Instagram Handle"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook Page"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter Profile"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-copyright-bar">
+            <p>&copy; 2026 Brew Haven Cafe. All Rights Reserved. Crafted with Passion.</p>
+        </div>
+    </footer>
+
+    <!-- TRANSACTION CONTROL MODALS (SUCCESS POPUP) -->
+    <div id="order-success-popup-layer" class="system-modal-layer">
+        <div class="modal-body-container">
+            <i class="fas fa-check-circle"></i>
+            <h3>Order Placed Successfully!</h3>
+            <p>Your premium coffee extraction batch is being crafted by our baristas now.</p>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP ROW CONTROLLER -->
+    <button id="scroll-to-top-btn" aria-label="Scroll back to top view"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- ==========================================================================
+       13. JAVASCRIPT SYSTEM ENGINE LOGIC
+       ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. MOBILE MENU HAMBURGER NAVIGATION TOGGLER ---
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active-menu');
+                const menuIcon = hamburger.querySelector('i');
+                menuIcon.classList.toggle('fa-bars');
+                menuIcon.classList.toggle('fa-times');
+            });
+
+            // Auto-retract side nav panels upon mobile navigation interaction
+            document.querySelectorAll('.nav-links a').forEach(anchor => {
+                anchor.addEventListener('click', () => {
+                    navLinks.classList.remove('active-menu');
+                    const menuIcon = hamburger.querySelector('i');
+                    menuIcon.classList.add('fa-bars');
+                    menuIcon.classList.remove('fa-times');
+                });
+            });
+
+            // --- 2. ACTIVE NAVBAR LINKS ON SCROLL & SCROLL REVEAL ENGINE ---
+            const sections = document.querySelectorAll('section, header');
+            const navAnchors = document.querySelectorAll('.nav-anchor');
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const handleScrollEngines = () => {
+                const currentScrollPos = window.scrollY + 180;
+
+                // Toggle active navigation status links
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    const id = section.getAttribute('id');
+
+                    if (currentScrollPos >= top && currentScrollPos < top + height) {
+                        navAnchors.forEach(link => {
+                            link.classList.remove('active-link');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active-link');
+                            }
+                        });
+                    }
+                });
+
+                // Scroll Reveal Handler Action
+                revealElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const triggerThreshold = window.innerHeight - 100;
+                    if (elementTop < triggerThreshold) {
+                        element.classList.add('active');
+                    }
+                });
+
+                // Scroll To Top Visibility Controller Toggle
+                const scrollTopBtn = document.getElementById('scroll-to-top-btn');
+                if (window.scrollY > 500) {
+                    scrollTopBtn.classList.add('visible-trigger');
+                } else {
+                    scrollTopBtn.classList.remove('visible-trigger');
+                }
+            };
+
+            window.addEventListener('scroll', handleScrollEngines);
+            setTimeout(handleScrollEngines, 300); // Warmup load state calculations
+
+            // --- 3. PERSISTENT COMMERCE SHOPPING CART ENGINE ---
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const cartMask = document.getElementById('cart-mask');
+            const cartIconBtn = document.getElementById('cart-header-icon');
+            const floatingCartTrigger = document.getElementById('floating-cart-trigger');
+            const dismissCartBtn = document.getElementById('dismiss-cart-btn');
+            const cartItemsWrapper = document.getElementById('cart-items-wrapper');
+            const cartTotalAmount = document.getElementById('cart-total-amount');
+            const cartBadge = document.getElementById('cart-badge');
+            const floatingCartBadge = document.getElementById('floating-cart-badge');
+            const placeOrderFinalBtn = document.getElementById('place-order-final-btn');
+            const orderSuccessPopupLayer = document.getElementById('order-success-popup-layer');
+
+            // Load initial persistent data matrix
+            let checkoutDataMatrix = JSON.parse(localStorage.getItem('brew_haven_cart')) || [];
+
+            const toggleCartSidebarView = (forceClose = false) => {
+                if (forceClose) {
+                    cartSidebar.classList.remove('opened');
+                    cartMask.classList.remove('visible');
+                } else {
+                    cartSidebar.classList.toggle('opened');
+                    cartMask.classList.toggle('visible');
+                }
+            };
+
+            cartIconBtn.addEventListener('click', () => toggleCartSidebarView());
+            floatingCartTrigger.addEventListener('click', () => toggleCartSidebarView());
+            dismissCartBtn.addEventListener('click', () => toggleCartSidebarView(true));
+            cartMask.addEventListener('click', () => toggleCartSidebarView(true));
+
+            const saveAndSyncCartStorage = () => {
+                localStorage.setItem('brew_haven_cart', JSON.stringify(checkoutDataMatrix));
+                renderCartDOMStructure();
+            };
+
+            const renderCartDOMStructure = () => {
+                cartItemsWrapper.innerHTML = '';
+                if (checkoutDataMatrix.length === 0) {
+                    cartItemsWrapper.innerHTML = `
+                        <div class="empty-cart-notice">
+                            <i class="fas fa-shopping-basket"></i>
+                            <p>Your cart is empty.</p>
+                        </div>
+                    `;
+                    cartBadge.textContent = '0';
+                    floatingCartBadge.textContent = '0';
+                    cartTotalAmount.textContent = '0.00';
+                    return;
+                }
+
+                let computationalQuantityCount = 0;
+                let calculationRunningTotalPrice = 0;
+
+                checkoutDataMatrix.forEach(node => {
+                    computationalQuantityCount += node.qty;
+                    calculationRunningTotalPrice += (node.price * node.qty);
+
+                    const cartItemRow = document.createElement('div');
+                    cartItemRow.classList.add('cart-node-row');
+                    cartItemRow.innerHTML = `
+                        <div class="cart-node-details">
+                            <h4>${node.name}</h4>
+                            <p>$${(node.price * node.qty).toFixed(2)}</p>
+                        </div>
+                        <div class="cart-node-qty-controls">
+                            <button class="qty-decrement-btn" data-id="${node.id}">-</button>
+                            <span>${node.qty}</span>
+                            <button class="qty-increment-btn" data-id="${node.id}">+</button>
+                        </div>
+                        <button class="cart-node-kill-btn" data-id="${node.id}" aria-label="Remove Item"><i class="fas fa-trash-alt"></i></button>
+                    `;
+                    cartItemsWrapper.appendChild(cartItemRow);
+                });
+
+                cartBadge.textContent = computationalQuantityCount;
+                floatingCartBadge.textContent = computationalQuantityCount;
+                cartTotalAmount.textContent = calculationRunningTotalPrice.toFixed(2);
+            };
+
+            // Intercept grid matrix selection adds
+            document.querySelectorAll('.add-to-cart-action-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const structuralCard = e.target.closest('.menu-item-card');
+                    const targetId = structuralCard.getAttribute('data-id');
+                    const targetName = structuralCard.getAttribute('data-name');
+                    const targetPrice = parseFloat(structuralCard.getAttribute('data-price'));
+
+                    const matchedExistNode = checkoutDataMatrix.find(item => item.id === targetId);
+                    if (matchedExistNode) {
+                        matchedExistNode.qty += 1;
+                    } else {
+                        checkoutDataMatrix.push({ id: targetId, name: targetName, price: targetPrice, qty: 1 });
+                    }
+
+                    saveAndSyncCartStorage();
+                    
+                    // Open cart bar to give feedback to user
+                    if(!cartSidebar.classList.contains('opened')) {
+                        toggleCartSidebarView();
+                    }
+                });
+            });
+
+            // Delegate event interactions inside the cart window
+            cartItemsWrapper.addEventListener('click', (e) => {
+                const targetDecrement = e.target.closest('.qty-decrement-btn');
+                const targetIncrement = e.target.closest('.qty-increment-btn');
+                const targetKill = e.target.closest('.cart-node-kill-btn');
+
+                if (targetDecrement) {
+                    const activeId = targetDecrement.getAttribute('data-id');
+                    const targetNode = checkoutDataMatrix.find(item => item.id === activeId);
+                    if (targetNode.qty > 1) {
+                        targetNode.qty -= 1;
+                    } else {
+                        checkoutDataMatrix = checkoutDataMatrix.filter(item => item.id !== activeId);
+                    }
+                    saveAndSyncCartStorage();
+                }
+
+                if (targetIncrement) {
+                    const activeId = targetIncrement.getAttribute('data-id');
+                    const targetNode = checkoutDataMatrix.find(item => item.id === activeId);
+                    targetNode.qty += 1;
+                    saveAndSyncCartStorage();
+                }
+
+                if (targetKill) {
+                    const activeId = targetKill.getAttribute('data-id');
+                    checkoutDataMatrix = checkoutDataMatrix.filter(item => item.id !== activeId);
+                    saveAndSyncCartStorage();
+                }
+            });
+
+            // Final Order placement workflow pipeline simulation
+          // CUSTOMER POPUP ELEMENTS
+const customerPopup = document.getElementById('customer-popup');
+const closeCustomerPopupBtn = document.getElementById('close-customer-popup');
+
+closeCustomerPopupBtn.addEventListener('click', () => {
+
+    customerPopup.classList.remove('active-popup');
+
+});
+const confirmOrderBtn = document.getElementById('confirm-order-btn');
+
+// OPEN CUSTOMER DETAILS POPUP
+placeOrderFinalBtn.addEventListener('click', () => {
+
+    if (checkoutDataMatrix.length === 0) {
+        alert('Add items before placing order.');
+        return;
+    }
+
+    customerPopup.classList.add('active-popup');
+
+});
+
+// CONFIRM ORDER
+confirmOrderBtn.addEventListener('click', () => {
+
+    const customerName = document.getElementById('customer-name').value;
+    const customerPhone = document.getElementById('customer-phone').value;
+    const customerAddress = document.getElementById('customer-address').value;
+
+    if (!customerName || !customerPhone || !customerAddress) {
+        alert("Please fill all details");
+        return;
+    }
+
+    let total = checkoutDataMatrix.reduce((sum, item) =>
+        sum + item.price * item.qty, 0
+    );
+
+    fetch("https://cafe-backend-heaj.onrender.com/place-order", {
+
+    method: "POST",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify({
+
+        customerName,
+        customerPhone,
+        customerAddress,
+        cart: checkoutDataMatrix
+
+    })
+
+})
+
+.then(res => res.json())
+
+.then(data => {
+
+    if(data.success){
+
+        // SHOW SUCCESS POPUP
+        orderSuccessPopupLayer.classList.add('active-popup');
+
+        setTimeout(() => {
+            orderSuccessPopupLayer.classList.remove('active-popup');
+        }, 3000);
+
+        // CLEAR CART
+        checkoutDataMatrix = [];
+
+        saveAndSyncCartStorage();
+
+        toggleCartSidebarView(true);
+
+        customerPopup.classList.remove('active-popup');
+
+    }
+
+})
+
+.catch(err => {
+
+    console.log(err);
+
+    alert("Order Failed");
+
+});
+    // ✅ SHOW POPUP
+    orderSuccessPopupLayer.classList.add('active-popup');
+
+    // auto close
+    setTimeout(() => {
+        orderSuccessPopupLayer.classList.remove('active-popup');
+    }, 3000);
+
+    // clear cart
+    checkoutDataMatrix = [];
+    saveAndSyncCartStorage();
+
+    toggleCartSidebarView(true);
+
+    customerPopup.classList.remove('active-popup');
+});
+            // Initialize UI from localstorage state
+            renderCartDOMStructure();
+
+            // --- 4. CYCLIC AUTO SLIDING TESTIMONIAL ENGINE ---
+            const slideNodes = document.querySelectorAll('.testimonial-slide-node');
+            let structuralSlideIndex = 0;
+
+            const transitionTestimonialSlides = () => {
+                slideNodes[structuralSlideIndex].classList.remove('active');
+                structuralSlideIndex = (structuralSlideIndex + 1) % slideNodes.length;
+                slideNodes[structuralSlideIndex].classList.add('active');
+            };
+
+            // Loop smoothly every 5000 milliseconds
+            setInterval(transitionTestimonialSlides, 5000);
+
+            // --- 5. SCROLL BACK TO TOP MECHANISM TRIGGER ---
+            const scrollTopBtn = document.getElementById('scroll-to-top-btn');
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // --- 6. FORM DISPATCH MOCK AGENT VALIDATION ---
+            const commsForm = document.getElementById('cafe-communication-form');
+            commsForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const originalSubmitBtn = commsForm.querySelector('button[type="submit"]');
+                originalSubmitBtn.textContent = "Sending...";
+                originalSubmitBtn.style.pointerEvents = "none";
+
+                setTimeout(() => {
+                    alert('Thank you! Your message has been sent successfully.');
+                    commsForm.reset();
+                    originalSubmitBtn.textContent = "Send Message";
+                    originalSubmitBtn.style.pointerEvents = "auto";
+                }, 1200);
+            });
+        });
+    </script>
+	
+
+
+<!-- CUSTOMER DETAILS POPUP -->
+<!-- CUSTOMER DETAILS POPUP -->
+<!-- CUSTOMER DETAILS POPUP -->
+<div id="customer-popup" class="system-modal-layer">
+
+    <div class="customer-modal">
+
+        <!-- CLOSE BUTTON -->
+        <button id="close-customer-popup" class="close-popup-btn">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="customer-modal-header">
+            <h2>Complete Your Order</h2>
+            <p>Enter your delivery details</p>
+        </div>
+
+        <!-- NAME -->
+        <div class="modern-input-group">
+            <label>Your Name</label>
+
+            <div class="input-with-icon">
+                <i class="fas fa-user"></i>
+
+                <input 
+                    type="text" 
+                    id="customer-name" 
+                    placeholder="Enter your full name"
+                >
+            </div>
+        </div>
+
+        <!-- PHONE -->
+        <div class="modern-input-group">
+            <label>Phone Number</label>
+
+            <div class="input-with-icon">
+                <i class="fas fa-phone-alt"></i>
+
+                <input 
+                    type="tel" 
+                    id="customer-phone" 
+                    placeholder="Enter your phone number"
+                >
+            </div>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="modern-input-group">
+            <label>Delivery Address</label>
+
+            <div class="input-with-icon textarea-style">
+                <i class="fas fa-location-dot"></i>
+
+                <textarea 
+                    id="customer-address" 
+                    placeholder="Enter your address"
+                ></textarea>
+            </div>
+        </div>
+
+        <!-- BUTTON -->
+        <button id="confirm-order-btn" class="modern-order-btn">
+            <i class="fas fa-paper-plane"></i>
+            Confirm Order
+        </button>
+
+    </div>
+
+</div>
+
+
+
+</body>
+</html>
